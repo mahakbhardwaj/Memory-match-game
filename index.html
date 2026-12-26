@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f2ff">
+  <meta name="description" content="A cozy emoji memory matching game. Flip cards, find pairs, and beat your best score.">
+  <title>Memory Match — Find the pairs</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="light">
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Memory Match home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>little moments</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </header>
+
+    <section class="game-panel" id="home" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true">✿</span> A tiny brain break</p>
+        <h1 id="page-title">Memory <span>Match</span></h1>
+        <p class="subtitle">Turn over the cards and find every matching pair.</p>
+      </div>
+
+      <section class="game-controls" aria-label="Game settings and score">
+        <div class="difficulty-control">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty">
+            <option value="easy">Easy · 8 cards</option>
+            <option value="medium" selected>Medium · 16 cards</option>
+            <option value="hard">Hard · 24 cards</option>
+          </select>
+        </div>
+
+        <div class="stats" aria-label="Current game statistics">
+          <div class="stat-card">
+            <span class="stat-icon" aria-hidden="true">↗</span>
+            <span class="stat-label">Moves</span>
+            <output class="stat-value" id="moves-count" aria-live="polite">0</output>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <span class="stat-label">Time</span>
+            <output class="stat-value" id="timer" aria-live="off">00:00</output>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" aria-hidden="true">♡</span>
+            <span class="stat-label">Pairs</span>
+            <output class="stat-value" id="pairs-count" aria-live="polite">0 / 8</output>
+          </div>
+        </div>
+
+        <div class="best-score" aria-live="polite">
+          <span class="best-icon" aria-hidden="true">✧</span>
+          <span>Best: <strong id="best-score">—</strong></span>
+        </div>
+
+        <button class="restart-button" id="restart-button" type="button">
+          <span aria-hidden="true">↻</span> Restart
+        </button>
+      </section>
+
+      <p class="game-status" id="game-status" role="status" aria-live="polite">Choose a card to get started.</p>
+      <section class="board-wrap" aria-label="Memory card board">
+        <div class="board" id="game-board" aria-label="Memory cards"></div>
+      </section>
+      <p class="keyboard-hint"><span aria-hidden="true">⌨</span> Tip: Use Tab to move between cards and Enter or Space to flip one.</p>
+    </section>
+
+    <footer class="page-footer">Made for a little moment of focus <span aria-hidden="true">♡</span></footer>
+  </main>
+
+  <dialog class="win-dialog" id="win-dialog" aria-labelledby="win-title" aria-describedby="win-message">
+    <div class="win-sparkle" aria-hidden="true">✦</div>
+    <p class="eyebrow">Lovely work!</p>
+    <h2 id="win-title">All matched!</h2>
+    <p id="win-message">You found every pair.</p>
+    <div class="win-stats">
+      <div><span>Time</span><strong id="final-time">00:00</strong></div>
+      <div><span>Total moves</span><strong id="final-moves">0</strong></div>
+    </div>
+    <p class="new-best" id="new-best-message" hidden>✧ A new personal best!</p>
+    <div class="dialog-actions">
+      <button class="restart-button" id="play-again-button" type="button">Play again</button>
+      <button class="text-button" id="close-dialog-button" type="button">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>
