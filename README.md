@@ -1,49 +1,39 @@
 # Memory Match
 
-A cheerful, emoji-powered card matching game made with plain HTML, CSS, and JavaScript. Flip cards two at a time, remember where each picture is, and try to finish with as few moves as possible.
+Memory Match is a responsive browser game where players flip emoji cards to find matching pairs. It is built with foundational web technologies and offers three difficulty levels, accessible keyboard controls, and a clean, light-and-dark interface.
+
+**Live Demo:** [Play Memory Match](https://mahakbhardwaj.github.io/Memory-match-game/)
+
+**Developer:** Mahak Bhardwaj
 
 ## Features
 
-- Three board sizes: Easy (8 cards), Medium (16 cards), and Hard (24 cards).
-- A fresh, unbiased Fisher–Yates shuffle each time a round starts.
-- Smooth flip and match animations, with unmatched cards turning back over automatically.
-- Moves, elapsed time, matched-pair progress, and a restart button.
-- A victory dialog showing the final time and move count.
-- Separate best scores for each difficulty, saved in the browser with `localStorage`.
-- Light and dark themes, with the selected theme remembered between visits.
-- Responsive layout, keyboard-operable buttons, clear focus indicators, and reduced-motion support.
-- No external images, libraries, services, build tools, or dependencies.
+- Easy, Medium, and Hard modes with 8, 16, and 24 cards.
+- Random card order using the Fisher–Yates shuffle algorithm.
+- Animated card flips and automatic reset of unmatched pairs.
+- Move counter, timer, matched-pair progress, and restart control.
+- Victory dialog with final time and move count.
+- Best scores saved separately for each difficulty in the browser.
+- Light and dark themes, responsive layouts, and keyboard-accessible controls.
+- No external libraries, images, or services required.
 
-## Technology stack
+## Technology Stack
 
-- **HTML5** for the page structure and accessible controls.
-- **CSS3** for the responsive layout, themes, and animations.
-- **Vanilla JavaScript** for the game rules, timer, shuffle, and local score storage.
+- **HTML5** — page structure and accessible controls.
+- **CSS3** — responsive styling, themes, and animations.
+- **Vanilla JavaScript** — game logic, timing, shuffling, and local score storage.
 
-## Folder structure
+## How to Play
 
-```text
-memory-match/
-├── index.html   # Page markup
-├── style.css    # Layout, colors, responsive styles, and animations
-├── script.js    # Game state, card matching, timer, and saved scores
-└── README.md    # Project overview and instructions
-```
+1. Select a difficulty level.
+2. Flip two cards by clicking them, or focus a card with **Tab** and press **Enter** or **Space**.
+3. Find all matching pairs. Each pair of card flips counts as one move.
+4. Try to complete the board in the fewest moves and best time.
+5. Select **Restart** to shuffle and play again.
 
-## Run the game
+## Run Locally
 
-1. Download or clone this project.
-2. Open the project folder.
-3. Double-click `index.html` or open it in a browser.
+1. Clone or download this repository and open its folder.
+2. Open `index.html` in a modern web browser.
 
-No installation or local server is required. The game also works as a static site on GitHub Pages: publish the repository's root folder and use the provided `index.html` as the entry page.
-
-## How to play
-
-1. Choose Easy, Medium, or Hard.
-2. Select a card with a mouse, or use **Tab** to focus a card and **Enter** or **Space** to flip it.
-3. Remember each emoji and uncover its matching card. Two cards make one move.
-4. Match every pair before the timer and move count stop.
-5. Use **Restart** to deal a new shuffled board. Your best score remains saved separately for each difficulty.
-
-Best scores are stored in the browser on the current device. They are ordered by fewest moves; if two rounds use the same number of moves, the faster time is the better score.
+No package installation or development server is needed. The project is static and can also be hosted with GitHub Pages.
